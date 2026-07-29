@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Green Flame palette: deep forest green, cream, charcoal */
+    --background: 48 33% 97%;
+    --foreground: 155 30% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 155 30% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 155 30% 12%;
+    --primary: 152 52% 22%;
+    --primary-foreground: 48 40% 97%;
+    --secondary: 90 20% 93%;
+    --secondary-foreground: 152 52% 18%;
+    --muted: 48 18% 92%;
+    --muted-foreground: 150 8% 38%;
+    --accent: 42 75% 52%;
+    --accent-foreground: 155 40% 10%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 100 14% 86%;
+    --input: 100 14% 82%;
+    --ring: 152 52% 28%;
+    --radius: 0.75rem;
+
+    /* Brand tokens */
+    --forest: 152 52% 20%;
+    --forest-deep: 156 45% 11%;
+    --moss: 95 25% 45%;
+    --cream: 48 40% 96%;
+    --sand: 45 30% 90%;
+    --flame: 42 80% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  }
+  .font-sans {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+  .text-forest {
+    color: hsl(var(--forest));
+  }
+  .text-forest-deep {
+    color: hsl(var(--forest-deep));
+  }
+  .bg-forest {
+    background-color: hsl(var(--forest));
+  }
+  .bg-forest-deep {
+    background-color: hsl(var(--forest-deep));
+  }
+  .bg-cream {
+    background-color: hsl(var(--cream));
+  }
+  .bg-sand {
+    background-color: hsl(var(--sand));
+  }
+  .text-flame {
+    color: hsl(var(--flame));
+  }
+  .bg-flame {
+    background-color: hsl(var(--flame));
+  }
+  .section-anchor {
+    scroll-margin-top: 5.5rem;
+  }
+}
