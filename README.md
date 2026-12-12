@@ -1,46 +1,9 @@
-\# Solomon Odur Research Technologies (SORT) Website
+# Savannah Organisation for Research and Technology Limited (SORT Ltd)
 
+Static site for www.sort.co.ug. Serve this directory with python -m http.server 8000 and open http://localhost:8000/ for a local review. No build is required for the company pages.
 
+The separate Green Flame application lives under projects/greenflame and retains its own build workflow. The root green-flame.html page introduces that project. Keep faeslims.html for incoming legacy links.
 
-This repository contains the official static website for Solomon Odur Research Technologies (SORT).
+Update shared navigation, footer and sitemap.xml when adding a page. The company profile is SORT-profile.pdf. Keep inquiry_type option values in contact.html in sync with the topic mapping in assets/js/main.js. The contact form uses the existing Formspree endpoint. Submitting from a preview can send a real message.
 
-
-
-SORT is a Uganda-based research, data analytics, monitoring and evaluation, GIS, laboratory systems, and innovation consultancy brand focused on transforming evidence into practical solutions for Africa and beyond.
-
-
-
-\## Project Structure
-
-
-
-```text
-
-SORTWebsite/
-
-├── index.html
-
-├── about.html
-
-├── services.html
-
-├── products.html
-
-├── contact.html
-
-├── assets/
-
-│   ├── css/
-
-│   │   └── style.css
-
-│   ├── js/
-
-│   │   └── main.js
-
-│   └── images/
-
-│       └── logo.png
-
-└── README.md
-
+Before publication, review the proposed mission, vision, contact details and privacy text, and confirm the correct legal rights holder for LICENSE.txt. Verify the configured form delivery and redirect with a controlled test.

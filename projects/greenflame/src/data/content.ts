@@ -16,7 +16,7 @@ export const site = {
     'A Muni University research and innovation initiative demonstrating how agricultural and market biomass residues can be transformed into affordable clean cooking briquettes while improving urban sanitation, supporting youth enterprise, and generating evidence for scale-up.',
   website: 'greenflame.sort.co.ug',
   institution: 'Muni University, Uganda',
-  poweredBy: 'SORT Technologies Uganda',
+  poweredBy: 'SORT Ltd',
   poweredByUrl: 'https://www.sort.co.ug',
   contactEmail: 'info@sort.co.ug',
 }
