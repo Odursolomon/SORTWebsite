@@ -1,0 +1,93 @@
+/* Representative photos for the services (free-licence Pexels photos plus the field interview). Decorative: the title carries the meaning. */
+.ph { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; background: #e6efee; }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pos-interview img { object-position: 50% 28%; }
+.pos-analyst img { object-position: 50% 40%; }
+.pos-dev img { object-position: 60% 45%; }
+.pos-landscape img { object-position: 50% 60%; }
+/* Home cards: photo bleeds to the card edge */
+.card .ph { margin: -30px -28px 14px; width: calc(100% + 56px); border-radius: 11px 11px 0 0; }
+/* Services page: photo above each item */
+.item .ph { border-radius: 10px; margin-bottom: 8px; }
+/* Services without a suitable photo yet: a calm icon band of the same size */
+.ph-icon { display: grid; place-items: center; background: linear-gradient(135deg, #e3f6f2, #eaf7de); }
+.ph-icon svg, .card .ph-icon svg { display: block; width: 52px; height: 52px; margin: 0; padding: 0; background: none; border-radius: 0; stroke: #0b7f7c; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pos-meeting img { object-position: 50% 55%; }
+.pos-survey img { object-position: 50% 45%; }
+
+/* Work rows: three even columns, two equal buttons per row, everything on one line */
+.rows .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 330px; align-items: center; gap: 12px 40px; padding: 30px 0; }
+.rows .row h3 { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.rows .row .row-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; justify-content: stretch; width: 100%; }
+.rows .row .row-links .btn { width: 100%; white-space: nowrap; }
+.rows .row .dl { display: inline-block; margin-top: 8px; font-weight: 700; font-size: .95rem; }
+@media (max-width: 960px) { .rows .row { grid-template-columns: 1fr; } .rows .row .row-links { max-width: 420px; } }
+
+/* Footer bottom line: one tidy row. Copyright left on one line, brand in the middle, place on the right. */
+.foot-bottom { display: grid; grid-template-columns: minmax(0, 2fr) auto minmax(0, 1fr); align-items: center; gap: 10px 24px; font-size: .85rem; line-height: 1.45; }
+.foot-bottom p { margin: 0; }
+.foot-bottom .copyright-line, .foot-bottom > p:first-child { white-space: nowrap; }
+.foot-bottom .mid { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.foot-bottom .end { text-align: right; }
+@media (max-width: 960px) { .foot-bottom > p:first-child { white-space: normal; } }
+@media (max-width: 760px) { .foot-bottom { grid-template-columns: 1fr; justify-items: start; } .foot-bottom .end { text-align: left; } }
+
+/* Footer contact list with icons */
+.foot-contact { display: grid; gap: 2px; align-content: start; }
+.foot-contact a, .foot-contact .place { display: flex; align-items: center; gap: 12px; margin: 0; padding: 6px 0; width: fit-content; }
+.foot-contact svg { flex: none; width: 20px; height: 20px; stroke: #5de6dd; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.foot-contact .place { color: rgba(255, 255, 255, .78); }
+@media (max-width: 640px) { .foot-contact a, .foot-contact .place { padding: 10px 0; } }
+.rows .row .row-links .btn:nth-child(3) { grid-column: 1 / -1; }
+
+/* Care platforms listed inside the SORT Health Platform row */
+.platforms { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.platforms a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border: 1px solid #cfd9e6; border-radius: 999px; background: #fff; color: #0b2a4a; font-size: .9rem; font-weight: 600; text-decoration: none; transition: border-color .2s, color .2s, background .2s; }
+.platforms a:hover { border-color: #12a3a0; color: #0b7f7c; background: #f2fbfa; }
+
+/* Home tiles (UNCST-like layout): photo or icon band bleeds to the tile edge */
+.tile .ph { margin: -26px -24px 16px; width: calc(100% + 48px); border-radius: 4px 4px 0 0; }
+.tile > svg { display: none; }
+.tile .ph-icon { background: #e8eef6; }
+.tile .ph-icon svg { display: block; width: 52px; height: 52px; stroke: #1e4d8c; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) { .tile .ph img { transition: transform .8s ease; } .tile:hover .ph img { transform: scale(1.05); } }
+
+/* News and updates / upcoming events */
+.updates { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.upd { display: flex; flex-direction: column; gap: 14px; padding: 28px; background: #fff; border: 1px solid #d3dce8; border-radius: 8px; border-top: 3px solid #1e4d8c; }
+.upd h3 { font-size: 1.2rem; }
+.upd .empty { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 22px; border: 1px dashed #b8c4d2; border-radius: 6px; background: #f6f8fb; color: #3d4f63; }
+.upd .empty svg { width: 34px; height: 34px; stroke: #1e4d8c; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.upd .empty p { margin: 0; }
+.upd-item { display: grid; grid-template-columns: 5.5rem 1fr; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid #e3e9f0; color: #3d4f63; text-decoration: none; transition: background .2s; }
+.upd-item time { grid-row: span 2; font-size: .85rem; font-weight: 700; color: #1e4d8c; letter-spacing: .04em; text-transform: uppercase; }
+.upd-item strong { color: #0b2a4a; }
+.upd-item:hover strong { color: #1e4d8c; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) { .updates { grid-template-columns: 1fr; } }
+
+/* Phone: the three steps become a vertical path. Circles on the left, a dashed line drawing down between them, the explanation beside each step. */
+@media (max-width: 960px) {
+  .steps, .steps.rv { display: block; max-width: 34rem; margin-inline: 0; }
+  .steps .step { position: relative; padding: 0 0 30px 68px; min-height: 44px; }
+  .steps .step:last-child { padding-bottom: 0; }
+  .steps .step .step-n { position: absolute; left: 0; top: 0; margin: 0; }
+  .steps .step h3 { margin: 0 0 6px; padding-top: 8px; font-size: 1.15rem; }
+  .steps .step p { max-width: none; }
+  .steps::before, .js .steps.rv::before { display: block; content: ""; position: absolute; left: 21px; top: 44px; right: auto; bottom: 66px; width: 0; border-top: 0; border-left: 1.5px dashed #9fb4cc; transform-origin: top; }
+  .steps { position: relative; }
+  .steps .step:last-child::after { content: none; }
+}
+@media (max-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .js .steps.rv::before { transform: scaleY(0); transition: transform 1.4s ease .3s; }
+  .js .steps.rv.in::before { transform: scaleY(1); }
+}
+@media (max-width: 960px) and (prefers-reduced-motion: reduce) { .steps::before { transform: none; } }
+
+/* Masthead: the full SORT Ltd logo */
+.mast .brand-logo { display: inline-flex; align-items: center; }
+.mast .brand-logo img { display: block; width: auto; height: 54px; max-width: 100%; }
+@media (max-width: 640px) { .mast .brand-logo img { height: 42px; } }
+
+/* Footer: the full logo on a white tile so it reads on navy */
+.foot-brand.foot-logo { display: inline-block; padding: 10px 16px; background: #fff; border-radius: 8px; }
+.foot-brand.foot-logo img { display: block; width: auto; height: 46px; max-width: 100%; }

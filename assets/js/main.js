@@ -1,143 +1,68 @@
-const header = document.querySelector("[data-header]");
-const toggle = document.querySelector("[data-nav-toggle]");
-const menu = document.querySelector("[data-nav-menu]");
-const year = document.querySelector("[data-year]");
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+// SORT website scripts. No inline code anywhere, so the strict Content-Security-Policy stays in place.
+(function () {
+  const header = document.querySelector("[data-header]");
+  const toggle = document.querySelector("[data-nav-toggle]");
+  const menu = document.querySelector("[data-nav-menu]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (year) {
-  year.textContent = new Date().getFullYear();
-}
+  // Header gets a soft shadow once the page scrolls.
+  const onScroll = () => header && header.classList.toggle("is-scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 
-if (toggle && menu) {
-  toggle.addEventListener("click", () => {
-    const isOpen = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!isOpen));
-    toggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
-    menu.classList.toggle("is-open", !isOpen);
-    document.body.classList.toggle("nav-open", !isOpen);
-  });
-
-  menu.addEventListener("click", (event) => {
-    if (event.target instanceof HTMLAnchorElement) {
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open navigation menu");
-      menu.classList.remove("is-open");
-      document.body.classList.remove("nav-open");
-    }
-  });
-}
-
-const updateHeader = () => {
-  if (header) {
-    header.classList.toggle("is-scrolled", window.scrollY > 8);
-  }
-};
-
-updateHeader();
-window.addEventListener("scroll", updateHeader, { passive: true });
-
-document.querySelectorAll('a[href^="#"]:not(.skip)').forEach((link) => {
-  link.addEventListener("click", (event) => {
-    const targetId = link.getAttribute("href");
-
-    if (!targetId || targetId === "#") {
-      return;
-    }
-
-    const target = document.querySelector(targetId);
-
-    if (!target) {
-      return;
-    }
-
-    event.preventDefault();
-    target.scrollIntoView({
-      behavior: prefersReducedMotion.matches ? "auto" : "smooth",
-      block: "start"
+  // Phone menu.
+  if (toggle && menu) {
+    const setOpen = (open) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      menu.classList.toggle("is-open", open);
+    };
+    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+    menu.addEventListener("click", (e) => { if (e.target instanceof HTMLAnchorElement) setOpen(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.classList.contains("is-open")) { setOpen(false); toggle.focus(); }
     });
-  });
-});
+    document.addEventListener("click", (e) => {
+      if (!menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+    });
+    window.matchMedia("(min-width: 1101px)").addEventListener("change", () => setOpen(false));
+  }
 
-const revealTargets = [
-  ".page-hero__inner",
-  ".about-section .section-intro",
-  ".about-section .about-copy",
-  ".about-visual",
-  ".page-section .section-intro",
-  ".page-section .about-copy",
-  ".section-heading",
-  ".service-card",
-  ".portfolio-header",
-  ".portfolio-card",
-  ".page-card",
-  ".split-feature > *",
-  ".contact-panel",
-  ".insight-panel",
-  ".process-list div",
-  ".cta-panel"
-];
-
-const revealElements = document.querySelectorAll(revealTargets.join(","));
-
-revealElements.forEach((element, index) => {
-  element.classList.add("reveal");
-  element.style.setProperty("--reveal-delay", `${Math.min(index * 60, 240)}ms`);
-});
-
-if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) {
-  revealElements.forEach((element) => element.classList.add("is-visible"));
-} else {
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      root: null,
-      rootMargin: "0px 0px -12% 0px",
-      threshold: 0.16
+  // Fade-up on scroll. Content stays visible if scripts or observers are unavailable.
+  const items = document.querySelectorAll(".rv");
+  if (items.length) {
+    if (reduced || !("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("in"));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      items.forEach((el) => io.observe(el));
     }
-  );
+  }
 
-  revealElements.forEach((element) => revealObserver.observe(element));
-}
-
-if (toggle && menu) {
-  const closeMenu = () => {
-    if (toggle.getAttribute("aria-expanded") === "true") toggle.click();
-  };
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && menu.classList.contains("is-open")) {
-      closeMenu();
-      toggle.focus();
+  // Contact form: only accept known topics. Visitors can change the selection before sending.
+  // Keep these topic values in sync with the options in contact.html.
+  const inquiry = document.querySelector("#inquiry_type");
+  if (inquiry) {
+    const categories = new Map([
+      ["training", "Training or technical support"],
+      ["partner", "Partnership"],
+      ["research", "Research and evaluation"],
+      ["lims", "SORTLIMS laboratory systems"]
+    ]);
+    const category = categories.get(new URLSearchParams(window.location.search).get("topic"));
+    if (category && !inquiry.value) inquiry.value = category;
+    const lab = document.querySelector("#lab_type");
+    if (lab) {
+      const showLabField = () => {
+        lab.disabled = inquiry.value !== categories.get("lims");
+        lab.parentElement.hidden = lab.disabled;
+      };
+      inquiry.addEventListener("change", showLabField);
+      showLabField();
     }
-  });
-  document.addEventListener("click", event => {
-    if (!menu.contains(event.target) && !toggle.contains(event.target)) closeMenu();
-  });
-  window.matchMedia("(min-width: 1101px)").addEventListener("change", closeMenu);
-}
-
-// Only accept known topics. Visitors can change the selection before sending.
-const inquiry = document.querySelector("#inquiry_type");
-if (inquiry) {
-  const categories = new Map([
-    ["training", "Training or technical support"],
-    ["partner", "Partnership"],
-    ["research", "Research and evaluation"],
-    ["lims", "SORTLIMS laboratory systems"]
-  ]);
-  const category = categories.get(new URLSearchParams(window.location.search).get("topic"));
-  if (category && !inquiry.value) inquiry.value = category;
-  const lab = document.querySelector("#lab_type");
-  const showLabField = () => {
-    lab.disabled = inquiry.value !== categories.get("lims");
-    lab.parentElement.hidden = lab.disabled;
-  };
-  inquiry.addEventListener("change", showLabField);
-  showLabField();
-}
+  }
+})();
