@@ -91,3 +91,6 @@
 /* Footer: the full logo on a white tile so it reads on navy */
 .foot-brand.foot-logo { display: inline-block; padding: 10px 16px; background: #fff; border-radius: 8px; }
 .foot-brand.foot-logo img { display: block; width: auto; height: 46px; max-width: 100%; }
+
+/* Android app links beside each care platform */
+.item .dl { display: inline-block; margin-left: 10px; font-weight: 700; white-space: nowrap; }
