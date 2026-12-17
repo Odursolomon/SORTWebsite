@@ -1,0 +1,24 @@
+/* Typography: Barlow (SIL Open Font License), hosted on this site. Nothing loads from outside.
+   One family throughout: 400 body, 500 and 600 for emphasis and menu, 600 to 700 for headings. */
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/barlow-500.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/barlow-700.woff2") format("woff2"); }
+
+:root { --font: Barlow, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; --serif: var(--font); }
+body, button, input, select, textarea { font-family: var(--font); }
+body { font-size: 1.0625rem; line-height: 1.6; }
+h1, h2, h3, .quote blockquote { font-family: var(--font); }
+h1 { font-weight: 700; letter-spacing: 0; line-height: 1.15; }
+h2 { font-weight: 600; letter-spacing: 0; line-height: 1.22; }
+h3 { font-weight: 700; letter-spacing: 0; line-height: 1.3; }
+.hero h1, .page-hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.3rem); }
+h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.tile h3, .wcard h3, .step h3, .card h3, .item h3, .row h3 { font-size: 1.2rem; }
+.lead { font-weight: 400; }
+.quote blockquote { font-style: normal; font-weight: 500; line-height: 1.4; letter-spacing: 0; }
+.nav a, .quick a, .btn, .notice a { font-weight: 600; }
+/* Small uppercase labels, as on the UNCST site: 13px, bold, slightly letterspaced */
+.label, .notice-tag, .crumb { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.site-footer h3 { font-family: var(--font); font-weight: 700; letter-spacing: .08em; }
+.brand strong, .foot-brand strong { font-family: var(--font); font-weight: 700; }
