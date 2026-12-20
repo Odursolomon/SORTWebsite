@@ -1,0 +1,9 @@
+{
+ "version": "1.1.0",
+ "url": "https://sort.co.ug/mistriado/MistriadoFinance-Setup-1.1.0.exe",
+ "sha256": "d381c69622faabe47c1d57513823acedc9f61e953e7b9a1916fccde1772debcb",
+ "size": 48765794,
+ "notes": "First release: accounting, controls, modules, reporting, licensing and automatic updates.",
+ "published": "2026-12-20",
+ "signature": "03012e181ce3d70c36c29082f4715faa0a70503e2b187fa993ce74bb3cdea54eaf35a2d6521d3a59df58bb90a08f384ade65b4004bcb21864f631013cd4dea0f"
+}
