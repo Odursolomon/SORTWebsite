@@ -1,9 +1,9 @@
 {
- "version": "1.1.0",
- "url": "https://sort.co.ug/mistriado/MistriadoFinance-Setup-1.1.0.exe",
- "sha256": "d381c69622faabe47c1d57513823acedc9f61e953e7b9a1916fccde1772debcb",
- "size": 48765794,
- "notes": "First release: accounting, controls, modules, reporting, licensing and automatic updates.",
- "published": "2026-12-20",
- "signature": "03012e181ce3d70c36c29082f4715faa0a70503e2b187fa993ce74bb3cdea54eaf35a2d6521d3a59df58bb90a08f384ade65b4004bcb21864f631013cd4dea0f"
+ "version": "1.2.0",
+ "url": "https://sort.co.ug/mistriado/MistriadoFinance-Setup-1.2.0.exe",
+ "sha256": "f9f1a3e64388a54361b92c6a638b726b2d731703c516af53eaa00d65f4f2923c",
+ "size": 49449995,
+ "notes": "Any-bank and mobile money import, bank rules, quotations, credit notes, products and services, VAT codes and VAT return, withholding tax, PAYE July 2026 bands, Local Service Tax, projects and cost centres, drill-down reports.",
+ "published": "2026-12-21",
+ "signature": "7f294c83d7eb02c6c82830c0e238c85904e5b86eb97f59729ca8d38899141544fac7967e08d6aaddb3761396143c89ee1e88b288a2a208e5ce7a44fcc8505004"
 }
